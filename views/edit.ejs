@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Message | ChitChat</title>
+    <link rel="stylesheet" href="/editstyle.css">
+</head>
+<body>
+
+    <header>
+        <div>
+            <a href="/user"><h1>&#128483; ChitChat</h1></a>
+            <p>Edit your existing message</p>
+        </div>
+    </header>
+
+    <main>
+        <div class="edit-card">
+
+            <h2>Edit Message</h2>
+
+            <form method="post" action="/user/<%= result._id %>?_method=PATCH">
+
+                <label for="message">Your Message</label>
+
+                <textarea
+                    id="message"
+                    name="msg"
+                    placeholder="Enter your message..."
+                    required
+                ><%= result.msg %></textarea>
+
+                <div class="buttons">
+                    <button type="submit" class="save-btn">
+                        Save Changes
+                    </button>
+
+                    <a href="/user" class="cancel-btn">Cancel</a>
+                </div>
+
+            </form>
+
+        </div>
+    </main>
+
+</body>
+</html>

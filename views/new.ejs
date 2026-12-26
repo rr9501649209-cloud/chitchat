@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Message | ChitChat</title>
+    <link rel="stylesheet" href="/newstyle.css">
+</head>
+<body>
+
+    <header>
+        <a href="/user"><h1>&#128483; ChitChat</h1></a>
+        <p>Share your thoughts with someone!</p>
+    </header>
+
+    <main>
+        <div class="form-card">
+
+            <h2>Create a New Message</h2>
+
+            <form action="/user" method="post">
+
+                <label for="from">From</label>
+                <input type="text" id="from" name="from" placeholder="Enter your name" required>
+
+                <label for="to">To</label>
+                <input type="text" id="to" name="to" placeholder="Enter receiver's name" required>
+
+                <label for="message">Message</label>
+                <textarea name="msg" id="message" placeholder="Enter your message..." rows="5" required></textarea>
+
+                <button type="submit">Send Message &#10148;</button>
+
+            </form>
+
+        </div>
+    </main>
+
+</body>
+</html>

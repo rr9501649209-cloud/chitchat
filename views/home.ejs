@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChitChat</title>
+    <link rel="stylesheet" href="/homestyle.css">
+</head>
+<body>
+
+    <header>
+        <div>
+        <a href="/user"><h1>&#128483; ChitChat </h1></a>
+        <p>Post Whatever U want</p>
+        </div>
+
+        <div>
+            <form action="/user/new" method="get">
+                <button type="submit">Add Message</button>
+            </form>
+        </div>
+
+    </header>
+
+    <main>
+        <h2>All Chats</h2>
+
+        <% for(chat of chats) { %>
+            <div class="chat-card">
+
+                <p><strong>From:</strong> <%= chat.from %></p>
+
+                <p><strong>Message:</strong> <%= chat.msg %></p>
+
+                <p><strong>To:</strong> <%= chat.to %></p>
+
+                <p class="date">
+                    <strong>Sent:</strong>
+                    <%= new Date(chat.created_at).toLocaleString("en-IN", {
+                        day: "2-digit",
+                        month: "short",
+                        year: "numeric",
+                        hour: "2-digit",
+                        minute: "2-digit"
+                    }) %>
+                </p>
+
+            <form action="/user/<%=chat._id%>/edit" method="get">
+                <button type="submit">Edit</button>
+            </form>
+            <form method="POST" action="/user/<%= chat._id%>?_method=DELETE">
+                <button type="submit">Delete</button>
+            </form>
+            </div>
+        <% } %>
+    </main>
+
+</body>
+</html>
